@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Clock & Timer</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      transition: background 1s ease;
+    }
+    h1 {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+    }
+    #timers {
+      margin-top: 2rem;
+    }
+    button {
+      background: #00bcd4;
+      border: none;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      margin: 5px;
+    }
+    button:hover {
+      background: #0097a7;
+    }
+    input {
+      padding: 8px;
+      border-radius: 5px;
+      border: none;
+      margin: 5px;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <h1 id="clock">--:--:--</h1>
+
+  <div>
+    <input type="text" id="timerName" placeholder="Timer name" />
+    <input type="number" id="timerMinutes" placeholder="Minutes" />
+    <button onclick="addTimer()">Start Timer</button>
+  </div>
+
+  <div id="timers"></div>
+
+  <script>
+    // Update clock
+    function updateClock() {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString();
+      document.getElementById('clock').textContent = timeStr;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // AI wallpaper generator (uses random AI-art style images)
+    const aiWallpapers = [
+      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e',
+      'https://images.unsplash.com/photo-1499084732479-de2c02d45fc4',
+      'https://images.unsplash.com/photo-1517694712202-14dd9538aa97',
+      'https://images.unsplash.com/photo-1518770660439-4636190af475',
+      'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee'
+    ];
+
+    function randomWallpaper() {
+      const img = aiWallpapers[Math.floor(Math.random() * aiWallpapers.length)];
+      document.body.style.background = `url(${img}) center/cover no-repeat`;
+    }
+
+    // Timers
+    function addTimer() {
+      const name = document.getElementById('timerName').value || 'Unnamed Timer';
+      const minutes = parseInt(document.getElementById('timerMinutes').value);
+      if (isNaN(minutes) || minutes <= 0) return alert('Enter valid minutes!');
+      
+      const endTime = Date.now() + minutes * 60000;
+      const timerDiv = document.createElement('div');
+      timerDiv.innerHTML = `<strong>${name}</strong>: <span class="time-left"></span> left`;
+      document.getElementById('timers').appendChild(timerDiv);
+
+      randomWallpaper();
+
+      const interval = setInterval(() => {
+        const diff = endTime - Date.now();
+        if (diff <= 0) {
+          timerDiv.querySelector('.time-left').textContent = 'Done!';
+          clearInterval(interval);
+          alert(`${name} timer ended!`);
+          document.body.style.background = 'linear-gradient(135deg, #0f2027, #203a43, #2c5364)';
+        } else {
+          const mins = Math.floor(diff / 60000);
+          const secs = Math.floor((diff % 60000) / 1000);
+          timerDiv.querySelector('.time-left').textContent = `${mins}m ${secs}s`;
+        }
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
