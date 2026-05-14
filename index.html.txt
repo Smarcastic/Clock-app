@@ -89,8 +89,11 @@
       
       const endTime = Date.now() + minutes * 60000;
       const timerDiv = document.createElement('div');
-      timerDiv.innerHTML = `<strong>${name}</strong>: <span class="time-left"></span> left`;
+      timerDiv.innerHTML = `<strong>${name}</strong>: <span class="time-left"></span> left <button class="cancel-btn">Cancel</button>`;
       document.getElementById('timers').appendChild(timerDiv);
+
+      document.getElementById('timerName').value = '';
+      document.getElementById('timerMinutes').value = '';
 
       randomWallpaper();
 
@@ -98,6 +101,7 @@
         const diff = endTime - Date.now();
         if (diff <= 0) {
           timerDiv.querySelector('.time-left').textContent = 'Done!';
+          timerDiv.querySelector('.cancel-btn').remove();
           clearInterval(interval);
           alert(`${name} timer ended!`);
           document.body.style.background = 'linear-gradient(135deg, #0f2027, #203a43, #2c5364)';
@@ -107,6 +111,11 @@
           timerDiv.querySelector('.time-left').textContent = `${mins}m ${secs}s`;
         }
       }, 1000);
+
+      timerDiv.querySelector('.cancel-btn').addEventListener('click', () => {
+        clearInterval(interval);
+        timerDiv.remove();
+      });
     }
   </script>
 </body>
